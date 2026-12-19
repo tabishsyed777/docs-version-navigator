@@ -63,3 +63,18 @@ python3 navigator.py ask "Explain from_parts" --version 26.3 --db packaging.sqli
 The extended evaluator intentionally exits nonzero while an accuracy gate fails. See qa/extended/ for thresholds, the application freeze, per-question outputs, mutation evidence and the 2,106-passage latency run. Replays use only the standard library and included data. The gold set is disclosed with the release candidate and should be treated as regression data for later revisions. Labels for the blind set were written by an independent assistant instance; there was no independent human sign-off.
 
 The real corpus contains the API reference docstrings for every public member of pypa/packaging's Version class in installed distributions 25.0 and 26.3. One method, from_parts, is present only in the newer snapshot. The included manual date is the capture date. To regenerate a snapshot, run tooling/export_manual.py in a Python environment with that exact packaging version installed. Attribution and upstream licenses are in third-party/. Upstream manual: https://packaging.pypa.io/en/stable/version.html
+
+---
+
+## Architecture & Repository Map
+
+```mermaid
+flowchart TD
+    root["docs-version-navigator"]
+    root --> n0["qa/ (24 files): Project file"]
+    root --> n1["tests/ (4 files): Automated tests"]
+    root --> n2["third-party/ (4 files): Project file"]
+    root --> n3["demo/ (2 files): Project file"]
+    root --> n4["manual/ (2 files): Project file"]
+    root --> n5["tooling/ (1 files): Project file"]
+```
